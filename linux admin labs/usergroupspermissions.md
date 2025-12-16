@@ -26,5 +26,5 @@ We did that 1. sudo chown :developers projects/app
 and then to set the setgid bit: sudo chmod g+s projects/app. So g represents the users in the group and + causes the selected file mode bits to be addes to the file mode bits of each file. Then we use s: to set user and group ID on execution. 
 ![alt text](image-4.png)
 
-e. So if we create a new file in projects/app 
+e.So if we create a new file in projects/app 
 ![alt text](image-5.png)
