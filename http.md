@@ -1,0 +1,6 @@
+The client: software or device initiates a request (web browser) and the server sends back a response and is a powerful computer or a software like nginx and apaches. Works on the request response cycle. 
+HTTP is a set of rules used for communicating with web servers to transmit data and HTTPS is basically a more secure version which encrypts said data(requests and responses)
+Server accepts the data from ports: 80 or 443. It processes URLs and reads the headers. 
+A session is a way for a web server to maintain state and keep track of a users activity as they move from one page to another- it is like a temporary conversation between the user and the browser - so they dont have to login everytime. Cookies are small pieces of data stored on the computer (Set-Cookie is a Response Header). As HTTP is stateless it reminds the server who the user is. The key difference between the session and a cookie is the location. 
+The GET method is used for getting information from a web server: so this method is used when we are viewing a page.
+The POST method is for submitting data to a web server and potentially creating new records: like submitting a new blog post while we would user the PUT method to update the password of an already existing account. 
