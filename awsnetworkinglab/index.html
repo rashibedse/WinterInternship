@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rashi Bedse | Portfolio</title>
+  <meta name="description" content="Rashi Bedse - Computer Engineering Student | Cybersecurity & Cloud Enthusiast">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    :root {
+      --bg: #faf6f1;
+      --text: #3d2c1e;
+      --accent: #c4a574;
+      --accent-dark: #8b6b4a;
+      --muted: #7a6555;
+      --card-bg: #fffcf8;
+      --border: #e8ddd0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(135deg, #f5ebe0 0%, #faf6f1 50%, #f8f0e5 100%);
+      color: var(--text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 0;
+    }
+
+    .avatar {
+      width: 120px;
+      height: 120px;
+      background: linear-gradient(135deg, var(--accent), #6f4e37);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem;
+      font-size: 2.5rem;
+      color: white;
+      font-weight: 600;
+      box-shadow: 0 8px 30px rgba(232, 164, 201, 0.3);
+    }
+
+    h1 {
+      font-size: 2rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--accent-dark), #6f4e37);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .tagline {
+      color: var(--muted);
+      font-size: 1rem;
+      margin-bottom: 1rem;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .links a {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.5rem 1rem;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 2rem;
+      color: var(--text);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: all 0.2s ease;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .links a:hover {
+      background: var(--accent);
+      color: white;
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    section {
+      background: var(--card-bg);
+      border-radius: 1rem;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+    }
+
+    h2 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 1rem;
+      color: var(--accent-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    h2::before {
+      content: '';
+      width: 4px;
+      height: 1.1rem;
+      background: linear-gradient(to bottom, var(--accent), #6f4e37);
+      border-radius: 2px;
+    }
+
+    .about-text {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .education-item {
+      margin-bottom: 0.75rem;
+    }
+
+    .education-item h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+    }
+
+    .education-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1rem;
+    }
+
+    .skill-category h3 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: var(--text);
+    }
+
+    .skill-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+
+    .skill-tag {
+      padding: 0.25rem 0.6rem;
+      background: linear-gradient(135deg, #f5ebe0, #e8ddd0);
+      border-radius: 1rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+
+    .project {
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .project:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .project:first-child {
+      padding-top: 0;
+    }
+
+    .project h3 {
+      font-size: 0.95rem;
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .project-date {
+      font-size: 0.75rem;
+      color: var(--accent-dark);
+      font-weight: 400;
+    }
+
+    .project ul {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .project li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+      margin-bottom: 0.3rem;
+    }
+
+    .project li::before {
+      content: '✦';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.6rem;
+    }
+
+    .project a {
+      color: var(--accent-dark);
+      text-decoration: none;
+      font-size: 0.8rem;
+    }
+
+    .project a:hover {
+      text-decoration: underline;
+    }
+
+    .cert-list {
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .cert-item {
+      font-size: 0.85rem;
+      color: var(--muted);
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .cert-item::before {
+      content: '◆';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.5rem;
+    }
+
+    .cert-item strong {
+      color: var(--text);
+      font-weight: 500;
+    }
+
+    .activities {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .activity-item h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .activity-item span {
+      font-size: 0.8rem;
+      color: var(--accent-dark);
+      font-weight: 400;
+    }
+
+    .activity-item p {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .achievements-list {
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .achievements-list li {
+      font-size: 0.85rem;
+      color: var(--muted);
+      list-style: none;
+      padding-left: 1.2rem;
+      position: relative;
+    }
+
+    .achievements-list li::before {
+      content: '★';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-size: 0.7rem;
+    }
+
+    footer {
+      text-align: center;
+      padding: 2rem 0;
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+
+    footer span {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 1rem;
+      }
+
+      header {
+        padding: 2rem 0;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+      }
+
+      .avatar {
+        width: 100px;
+        height: 100px;
+        font-size: 2rem;
+      }
+
+      section {
+        padding: 1.25rem;
+      }
+
+      .skills-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="avatar">RB</div>
+      <h1>Rashi Bedse</h1>
+      <p class="tagline">Computer Engineering Student • Cybersecurity & Cloud Enthusiast</p>
+      <p class="tagline" style="font-size: 0.85rem;">T.E. @ TCET | CGPA: 9.89 | Mumbai, India</p>
+      
+      <div class="links">
+        <a href="mailto:rashibedse@outlook.com">✉ Email</a>
+        <a href="https://linkedin.com/in/rashi-bedse-526750283" target="_blank">in LinkedIn</a>
+        <a href="https://github.com/rashibedse" target="_blank">◐ GitHub</a>
+        <a href="https://tryhackme.com/p/innochan" target="_blank">⚑ TryHackMe</a>
+        <a href="tel:7718903400">☏ Call</a>
+      </div>
+    </header>
+
+    <section>
+      <h2>About Me</h2>
+      <p class="about-text">
+        Dedicated Computer Engineering student developing foundational skills in cybersecurity, Python development and cloud technologies. Familiar with participating and completing CTF challenges, web tools and basic networking. Actively seeking research and internship opportunities in SOC and IT operations, cloud architecture and full stack development to gain hands-on experience with products and solutions.
+      </p>
+    </section>
+
+    <section>
+      <h2>Education</h2>
+      <div class="education-item">
+        <h3>Bachelor of Engineering - Computer Engineering</h3>
+        <p>Thakur College of Engineering and Technology (TCET)</p>
+        <p>Expected Graduation: 2027</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">
+          <strong>Coursework:</strong> Data Structures, Algorithms, Computer Networks, Database Management, Cybersecurity Fundamentals
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <div class="skill-category">
+          <h3>Cloud & DevOps</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">AWS EC2</span>
+            <span class="skill-tag">VPC</span>
+            <span class="skill-tag">Load Balancer</span>
+            <span class="skill-tag">Docker</span>
+            <span class="skill-tag">n8n</span>
+            <span class="skill-tag">Terraform</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Programming</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Python</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">C</span>
+            <span class="skill-tag">C++</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Web Development</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Django</span>
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">Node.js</span>
+            <span class="skill-tag">REST APIs</span>
+            <span class="skill-tag">HTML/CSS/JS</span>
+          </div>
+        </div>
+        <div class="skill-category">
+          <h3>Security</h3>
+          <div class="skill-tags">
+            <span class="skill-tag">Nmap</span>
+            <span class="skill-tag">BurpSuite</span>
+            <span class="skill-tag">Wireshark</span>
+            <span class="skill-tag">Wazuh</span>
+            <span class="skill-tag">OSINT</span>
+            <span class="skill-tag">Metasploit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      
+      <div class="project">
+        <h3>AWS Cloud Architecture & Deployment <span class="project-date">Ongoing</span></h3>
+        <ul>
+          <li>Designed and deployed a scalable cloud-based application using AWS EC2, Load Balancer and VPC</li>
+          <li>Configured secure network architecture and modified VPC firewall rules for enhanced security</li>
+          <li>Built and integrated REST APIs with AWS API Gateway for seamless data flow</li>
+          <li>Explored serverless computing and automated network deployment using Terraform</li>
+        </ul>
+      </div>
+
+      <div class="project">
+        <h3>Stok-Vizer <span class="project-date">April 2025</span></h3>
+        <ul>
+          <li>Developed web-based stock visualization tool with HTML, CSS, JavaScript, and Python-generated data</li>
+          <li>Used Gemini API, Hugging Face and libraries like Pydantic and PyYAML for assisted processing</li>
+        </ul>
+        <a href="https://teamscammrs.github.io/stok-vizer/stock.html" target="_blank">→ View Live Demo</a>
+      </div>
+
+      <div class="project">
+        <h3>Statistical Mediation Analysis <span class="project-date">Oct - Nov 2024</span></h3>
+        <ul>
+          <li>Performed OLS regression, Sobel test and bootstrapped mediation analysis</li>
+          <li>Used Pandas, NumPy, statsmodels and SciPy for statistical computing</li>
+        </ul>
+      </div>
+    </section>
+
+    <section>
+      <h2>Certifications & Learning</h2>
+      <div class="cert-list">
+        <p class="cert-item"><strong>Google Cybersecurity Course</strong> — In Progress (Audited)</p>
+        <p class="cert-item"><strong>TryHackMe SOC Level 1</strong> — 36% Complete</p>
+        <p class="cert-item"><strong>CTF Challenges</strong> — Active on TryHackMe, HackTheBox, picoCTF</p>
+        <p class="cert-item"><strong>Automation & Docker</strong> — Hands-on with Docker and n8n workflows</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>Experience & Activities</h2>
+      <div class="activities">
+        <div class="activity-item">
+          <h3>Zuron Fintech Private Ltd. <span>— Current Intern</span></h3>
+        </div>
+        <div class="activity-item">
+          <h3>Rotaract Club of TCET <span>— Intl. Services Director / Secretary Designate (2024-25)</span></h3>
+          <p>Coordinated international outreach initiatives, managed various events</p>
+        </div>
+        <div class="activity-item">
+          <h3>Axios E-Cell, TCET <span>— Social Media Head (2024-25)</span></h3>
+          <p>Led social media campaigns and sponsor promotions</p>
+        </div>
+        <div class="activity-item">
+          <h3>Interact Club of Kalpataru Gardens <span>— VP & Secretary (2020-22)</span></h3>
+          <p>Led organ donation drives and e-waste campaigns</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Achievements</h2>
+      <ul class="achievements-list">
+        <li>Completed 20+ cybersecurity challenges across multiple CTF platforms</li>
+        <li>Successfully deployed and managed AWS infrastructure for multiple applications</li>
+        <li>Led teams of 10+ members across various extracurricular activities</li>
+        <li>Documented project implementations and security findings</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Additional Info</h2>
+      <p style="font-size: 0.85rem; color: var(--muted);">
+        <strong>Languages:</strong> English (Fluent), Hindi (Native)<br>
+        <strong>Interests:</strong> Cybersecurity research, Cloud architecture, Open-source contributions<br>
+        <strong>Tools:</strong> Figma, Google Colab, Kaggle, GitHub<br>
+        <strong>Availability:</strong> Immediate for internship opportunities<br>
+        <strong>Preferred Domains:</strong> SOC Operations, Cloud Engineering, Python Development
+      </p>
+    </section>
+
+    <footer>
+      Made with <span>♥</span> by Rashi Bedse
+    </footer>
+  </div>
+</body>
+</html>

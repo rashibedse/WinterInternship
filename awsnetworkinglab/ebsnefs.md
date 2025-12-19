@@ -9,3 +9,4 @@ even though we have attached /dev/xvdbf we get ncme0n1 and nvme1n1:  whihc is 20
 ![projectEFS created](image-17.png)
 ![EFS Mounted](image-18.png)
 ![fstab with ebs and efs mounted for persistence across rebooting](image-19.png)
+![EFS between 2 instances](image-20.png)
