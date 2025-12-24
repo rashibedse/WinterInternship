@@ -1,0 +1,1 @@
+Ok folks I guess we are done with this task assignment and I definitely strruggled a bit but I can really understand how applications in general work mhn.
