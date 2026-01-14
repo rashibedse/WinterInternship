@@ -1,0 +1,20 @@
+<!-- templates/post_form.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Add New Post</h2>
+<form method="POST">
+    <div class="mb-3">
+        <label>Title</label>
+        <input type="text" name="title" class="form-control" required>
+    </div>
+    <div class="mb-3">
+        <label>Content</label>
+        <textarea name="content" class="form-control" rows="10" required></textarea>
+    </div>
+    <div class="mb-3">
+        <label>Tags (comma-separated)</label>
+        <input type="text" name="tags" class="form-control" placeholder="aws, python, capstone">
+    </div>
+    <button type="submit" class="btn btn-primary">Publish</button>
+</form>
+{% endblock %}

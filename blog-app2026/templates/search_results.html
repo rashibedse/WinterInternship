@@ -1,0 +1,42 @@
+<!-- templates/search_results.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Search Results</h2>
+    <a href="/" class="btn btn-outline-secondary">← Back to Home</a>
+</div>
+
+{% if query %}
+    <p class="text-muted">Showing results for: <strong>"{{ query }}"</strong></p>
+{% endif %}
+
+{% if posts %}
+    {% for post in posts %}
+    <div class="card mb-4">
+        <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="card-text">{{ post.content[:200] }}{% if post.content|length > 200 %}...{% endif %}</p>
+            <small class="text-muted">
+                {% if post.tags %}
+                    Tags: 
+                    {% for tag in post.tags.split(',') %}
+                        <span class="badge bg-secondary me-1">{{ tag.strip() }}</span>
+                    {% endfor %}
+                {% endif %}
+            </small>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <div class="alert alert-info" role="alert">
+        No posts found matching your search.
+    </div>
+{% endif %}
+
+{% if query %}
+    <div class="mt-4">
+        <a href="/posts/new" class="btn btn-primary">Write a Post About "{{ query }}"</a>
+    </div>
+{% endif %}
+{% endblock %}

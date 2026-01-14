@@ -1,0 +1,16 @@
+<!-- templates/index.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Recent Posts</h2>
+{% for post in posts %}
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">{{ post.title }}</h5>
+        <p class="card-text">{{ post.content[:150] }}...</p>
+        <small class="text-muted">
+            Tags: {{ post.tags or "none" }}
+        </small>
+    </div>
+</div>
+{% endfor %}
+{% endblock %}

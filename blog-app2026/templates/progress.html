@@ -1,0 +1,10 @@
+<!-- templates/progress.html -->
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Writing Progress</h2>
+<ul class="list-group">
+    <li class="list-group-item">Total Posts: {{ total_posts }}</li>
+    <li class="list-group-item">Total Words: {{ total_words }}</li>
+    <li class="list-group-item">Avg Words per Post: {{ avg_words }}</li>
+</ul>
+{% endblock %}
